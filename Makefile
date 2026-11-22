@@ -1,6 +1,10 @@
 PORTNAME=	janet-spork
-DISTVERSION=	1.2.0
 DISTVERSIONPREFIX=	v
+# I append `+YYYYMMDD` of commit in GH_TAGNAME below. I like this format
+# because it will sort correctly and `pkg version -t 1.2.0+20261113 1.2.0`
+# shows this. If you hadd a "-g" for git or whatever it sorts wrong, and
+# it can't be in DISTVERSION.
+DISTVERSION=	1.2.0+20261113
 CATEGORIES=	lang
 
 MAINTAINER=	dave@freedave.net
@@ -17,8 +21,10 @@ RUN_DEPENDS=	janet>=1.38.0:lang/janet \
 USE_GITHUB=	yes
 GH_ACCOUNT=	janet-lang
 GH_PROJECT=	spork
-# shamelessly advancing to hash with my fix for `make test`.
-GH_TAGNAME=	a444546
+# This project doesn't get version updates often so I like to update periodically.
+# But SHA don't sort correctly which is why you see a +YYYYMMDD above in DISTVERSION.
+# Pick the date of the commit below.
+GH_TAGNAME=	c55a6f2
 
 # OK this works, and the file is much easier to deal with, keep eye out for:
 # 	${WRKSRC}/jpm_tree/bin/* ! *.h -> ${PREFIX}/bin/*
@@ -33,7 +39,6 @@ SUB_FILES=	manifest.jdn
 do-build:
 	${MKDIR} ${WRKSRC}/jpm_tree
 	cd ${WRKSRC} && JANET_PATH=jpm_tree ${LOCALBASE}/bin/janet --install .
-
 
 do-install:
 	cd ${WRKSRC}/jpm_tree && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/include/janet "-name *\.h"
