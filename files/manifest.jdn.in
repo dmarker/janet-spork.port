@@ -5,7 +5,7 @@
 @comment |   sed -e '/\.keep-.*"/d' \
 @comment |       -e 's:"/usr/ports/lang/janet-spork/work/spork-.*/:"%%PREFIX%%/lib/janet/spork:'
 @comment |
-@comment | finally move bin/ and include out of those paths and put this comment
+@comment | finally move bin/, include/ and man/ out of those paths and put this comment
 @comment | back. remove first extra spork dir.
 @{:dependencies @[]
   :files @["%%PREFIX%%/bin/janet-format"
@@ -55,7 +55,6 @@
            "%%PREFIX%%/lib/janet/spork/init.janet"
            "%%PREFIX%%/lib/janet/spork/infix.janet"
            "%%PREFIX%%/lib/janet/spork/ev-utils.janet"
-           "%%PREFIX%%/lib/janet/spork/janet-pm.1"
            "%%PREFIX%%/lib/janet/spork/json.so"
            "%%PREFIX%%/lib/janet/spork/json.a"
            "%%PREFIX%%/lib/janet/spork/json.meta.janet"
@@ -82,7 +81,8 @@
            "%%PREFIX%%/lib/janet/spork/base64.meta.janet"
            "%%PREFIX%%/lib/janet/spork/gfx2d.so"
            "%%PREFIX%%/lib/janet/spork/gfx2d.a"
-           "%%PREFIX%%/lib/janet/spork/gfx2d.meta.janet"]
+           "%%PREFIX%%/lib/janet/spork/gfx2d.meta.janet"
+	   "%%PREFIX%%/share/man/man1/janet-pm.1.gz"]
   :has-bin-script true
   :has-exe true
   :hooks @[:reinstall
