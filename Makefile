@@ -40,6 +40,11 @@ SUB_FILES=	manifest.jdn
 SUB_LIST=	GH_TAGNAME=${GH_TAGNAME} \
 		DISTVERSION=${DISTVERSION}
 
+# This appears to be the only place we may need to alter prefix even though the
+# default is probably right.
+post-patch:
+	@${REINPLACE_CMD} s,"%%PREFIX%%","${PREFIX}", ${WRKSRC}/spork/cc.janet
+
 do-build:
 	${MKDIR} ${WRKSRC}/jpm_tree
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/janet --install .
