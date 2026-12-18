@@ -1,9 +1,9 @@
+@comment | don't forget to remove `lib/janet/spork/.keep-spork` and `lib/janet/bundle/spork/init.janet`
 bin/janet-format
 bin/janet-netrepl
 bin/janet-pm
 include/janet/tarray.h
 lib/janet/bundle/spork/info.jdn
-lib/janet/bundle/spork/init.janet
 lib/janet/bundle/spork/manifest.jdn
 lib/janet/spork/argparse.janet
 lib/janet/spork/base64.a
@@ -37,6 +37,7 @@ lib/janet/spork/htmlgen.janet
 lib/janet/spork/http.janet
 lib/janet/spork/httpf.janet
 lib/janet/spork/infix.janet
+lib/janet/spork/info.janet
 lib/janet/spork/init.janet
 lib/janet/spork/json.a
 lib/janet/spork/json.meta.janet

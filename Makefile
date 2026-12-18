@@ -1,9 +1,9 @@
 PORTNAME=	janet-spork
 DISTVERSIONPREFIX=	v
-# I append `+YYYYMMDD` of commit in GH_TAGNAME below. I like this format
-# because it will sort correctly and `pkg version -t 1.2.0+20261113 1.2.0`
-# shows this. If you hadd a "-g" for git or whatever it sorts wrong, and
-# it can't be in DISTVERSION.
+# I append `+YYYYMMDD` of commit in GH_TAGNAME below. I like this format because
+# it will sort correctly and `pkg version -t 1.2.0+20261113 1.2.0` shows this.
+# If you had a "-g" for git or whatever it sorts wrong, and it can't be in
+# DISTVERSION. Also it indicates the date *past* the tag with a "+".
 DISTVERSION=	1.2.0+20261113
 CATEGORIES=	lang
 
@@ -26,6 +26,8 @@ GH_PROJECT=	spork
 # Pick the date of the commit below.
 GH_TAGNAME=	c55a6f2
 
+MAKE_ENV=	JANET_PATH="jpm_tree"
+
 # OK this works, and the file is much easier to deal with, keep eye out for:
 # 	${WRKSRC}/jpm_tree/bin/* ! *.h -> ${PREFIX}/bin/*
 # 	${WRKSRC}/jpm_tree/*.h -> ${PREFIX}/include/*.h
@@ -35,10 +37,12 @@ GH_TAGNAME=	c55a6f2
 #
 # Notice the build system gzipped the man page too :)
 SUB_FILES=	manifest.jdn
+SUB_LIST=	GH_TAGNAME=${GH_TAGNAME} \
+		DISTVERSION=${DISTVERSION}
 
 do-build:
 	${MKDIR} ${WRKSRC}/jpm_tree
-	cd ${WRKSRC} && JANET_PATH=jpm_tree ${LOCALBASE}/bin/janet --install .
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/janet --install .
 
 do-install:
 	cd ${WRKSRC}/jpm_tree && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/include/janet "-name *\.h"
@@ -49,6 +53,6 @@ do-install:
 	${INSTALL_DATA} ${WRKDIR}/manifest.jdn ${STAGEDIR}${PREFIX}/lib/janet/bundle/spork
 
 do-test:
-	cd ${WRKSRC} && JANET_PATH=jpm_tree janet -l ./bundle -e '(check)'
+	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/janet -l ./bundle -e '(check)'
 
 .include <bsd.port.mk>
