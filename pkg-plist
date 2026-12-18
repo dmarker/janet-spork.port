@@ -1,4 +1,3 @@
-@comment | don't forget to remove `lib/janet/spork/.keep-spork` and `lib/janet/bundle/spork/init.janet`
 bin/janet-format
 bin/janet-netrepl
 bin/janet-pm

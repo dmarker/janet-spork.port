@@ -26,7 +26,7 @@ GH_PROJECT=	spork
 # Pick the date of the commit below.
 GH_TAGNAME=	c55a6f2
 
-MAKE_ENV=	JANET_PATH="jpm_tree"
+MAKE_ENV=	JANET_PATH="${_JANET_PATH}"
 
 # OK this works, and the file is much easier to deal with, keep eye out for:
 # 	${WRKSRC}/jpm_tree/bin/* ! *.h -> ${PREFIX}/bin/*
@@ -40,14 +40,19 @@ SUB_FILES=	manifest.jdn
 SUB_LIST=	GH_TAGNAME=${GH_TAGNAME} \
 		DISTVERSION=${DISTVERSION}
 
+_JANET_PATH=jpm_tree
+
 # This appears to be the only place we may need to alter prefix even though the
 # default is probably right.
 post-patch:
 	@${REINPLACE_CMD} s,"%%PREFIX%%","${PREFIX}", ${WRKSRC}/spork/cc.janet
 
+# remove un-necessary files here so they won't even be in pkg-plist
 do-build:
 	${MKDIR} ${WRKSRC}/jpm_tree
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/janet --install .
+	${RM} ${WRKSRC}/${_JANET_PATH}/spork/.keep-spork
+	${RM} ${WRKSRC}/${_JANET_PATH}/bundle/spork/init.janet
 
 do-install:
 	cd ${WRKSRC}/jpm_tree && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/include/janet "-name *\.h"
