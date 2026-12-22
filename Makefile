@@ -26,7 +26,7 @@ GH_PROJECT=	spork
 # Pick the date of the commit below.
 GH_TAGNAME=	c55a6f2
 
-MAKE_ENV=	JANET_PATH="${_JANET_PATH}"
+MAKE_ENV=	JANET_PATH="../${_JANET_PATH}"
 
 # OK this works, and the file is much easier to deal with, keep eye out for:
 # 	${WRKSRC}/jpm_tree/bin/* ! *.h -> ${PREFIX}/bin/*
@@ -49,17 +49,22 @@ post-patch:
 
 # remove un-necessary files here so they won't even be in pkg-plist
 do-build:
-	${MKDIR} ${WRKSRC}/jpm_tree
+	${MKDIR} ${WRKDIR}/${_JANET_PATH}
 	cd ${WRKSRC} && ${SETENV} ${MAKE_ENV} ${LOCALBASE}/bin/janet --install .
-	${RM} ${WRKSRC}/${_JANET_PATH}/spork/.keep-spork
-	${RM} ${WRKSRC}/${_JANET_PATH}/bundle/spork/init.janet
+	${RM} ${WRKDIR}/${_JANET_PATH}/spork/.keep-spork
+	${RM} ${WRKDIR}/${_JANET_PATH}/bundle/spork/init.janet
+
+post-build:
+.	for exe in janet-format janet-netrepl janet-pm
+	${REINPLACE_CMD} s,"${WRKDIR}/${_JANET_PATH}","${PREFIX}/lib/janet",g ${WRKDIR}/${_JANET_PATH}/bin/${exe}
+.	endfor
 
 do-install:
-	cd ${WRKSRC}/jpm_tree && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/include/janet "-name *\.h"
-	cd ${WRKSRC}/jpm_tree/bin && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/bin
-	cd ${WRKSRC}/jpm_tree/bundle && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/lib/janet/bundle
-	cd ${WRKSRC}/jpm_tree/spork && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/lib/janet/spork
-	${INSTALL_MAN} ${WRKSRC}/jpm_tree/man/man1/janet-pm.1 ${STAGEDIR}${PREFIX}/share/man/man1
+	cd ${WRKDIR}/jpm_tree && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/include/janet "-name *\.h"
+	cd ${WRKDIR}/jpm_tree/bin && ${COPYTREE_BIN} . ${STAGEDIR}${PREFIX}/bin
+	cd ${WRKDIR}/jpm_tree/bundle && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/lib/janet/bundle
+	cd ${WRKDIR}/jpm_tree/spork && ${COPYTREE_SHARE} . ${STAGEDIR}${PREFIX}/lib/janet/spork
+	${INSTALL_MAN} ${WRKDIR}/jpm_tree/man/man1/janet-pm.1 ${STAGEDIR}${PREFIX}/share/man/man1
 	${INSTALL_DATA} ${WRKDIR}/manifest.jdn ${STAGEDIR}${PREFIX}/lib/janet/bundle/spork
 
 do-test:

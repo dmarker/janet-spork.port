@@ -1,7 +1,7 @@
 @comment | if pkg-plist changed so did this! But also it has the git hash
 @comment | so just redo this anyway...
 @comment | re-create with:
-@comment | cat work/spork-c55a6f2/jpm_tree/bundle/spork/manifest.jdn | \
+@comment | cat work/spork-*/jpm_tree/bundle/spork/manifest.jdn | \
 @comment |   sed -e '/\.keep-.*"/d' \
 @comment |       -e 's:"/usr/ports/lang/janet-spork/work/spork-.*/:"%%PREFIX%%/lib/janet/spork:'
 @comment |
@@ -82,7 +82,7 @@
            "%%PREFIX%%/lib/janet/spork/gfx2d.so"
            "%%PREFIX%%/lib/janet/spork/gfx2d.a"
            "%%PREFIX%%/lib/janet/spork/gfx2d.meta.janet"
-	   "%%PREFIX%%/share/man/man1/janet-pm.1.gz"]
+           "%%PREFIX%%/share/man/man1/janet-pm.1.gz"]
   :has-bin-script true
   :has-exe true
   :hooks @[:reinstall

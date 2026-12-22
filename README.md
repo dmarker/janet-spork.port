@@ -26,3 +26,18 @@ necessarily interfere.
 
 Anyway just kicking the tires...
 
+Finally closing in on full functionality. Now you can have a bundle.janet like this:
+```Janet
+# This assumes spork for janet-pm but it is NOT a dependency.
+(use @install-time-syspath/spork/declare-cc)
+(import @install-time-syspath/spork/sh)
+(import @install-time-syspath/spork/path)
+
+...
+```
+
+You see `janet-pm` is very clever and if you put `@install-time-syspath/` in front of
+something in your `bundle.janet` or `bundle/init.janet` then `janet-pm` gets it from
+your system not your brand new environment!
+
+`janet-pm` as a replacement for `jpm` makes more sense if you have a working installation!
